@@ -1,0 +1,59 @@
+:root {
+  --leaf: #2f5d3a;
+  --sage: #e3f0df;
+  --blush: #e8a9b5;
+  --ink: #1f3b27;
+}
+
+.card {
+  position: relative;          /* lets flowers be positioned inside it */
+  width: min(100% - 2rem, 28rem);
+  padding: 2rem 1.5rem 3rem;
+  border-radius: 1.25rem;
+  background: var(--sage);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+  margin: 0 auto;
+}
+
+.card__prompt {
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+}
+
+.card__decor {
+  position: absolute;
+  pointer-events: none;
+}
+
+.card__decor--bottom-left {
+  bottom: 0;
+  left: 0.5rem;
+  width: 4rem;
+}
+
+.card__decor--top-right {
+  top: 0.5rem; 
+  right: 0.75rem; 
+  width: 3rem;
+}
+
+.btn {
+  background-color: var(--blush);
+  border: none;
+  border-radius: 1rem;
+  color: var(--leaf);
+  font-family: Georgia, serif;
+  font-size: 0.9rem;
+  display: in-line;
+  margin: 0.5rem 1.85rem 0 0;
+  padding: 0.2rem 1rem 0.2rem;
+}
+
+.btn--primary {
+  margin: 0.5rem 0 0.5rem;
+  background-color: var(--leaf);
+  color: var(--sage);
+  display: block;
+}
+
+.flower { width: 100%;}
