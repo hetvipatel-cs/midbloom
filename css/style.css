@@ -1,59 +1,269 @@
+/* ==========================================================
+   Mid-Bloom: seed card styles
+   ========================================================== */
+
+/* 1. Palette and sizes ------------------------------------ */
 :root {
   --leaf: #2f5d3a;
-  --sage: #e3f0df;
+  --ink: #1f3b27;          /* darkest green, used for text */
+  --sage: #e7f0df;
+  --sage-light: #f4f9ef;
   --blush: #e8a9b5;
-  --ink: #1f3b27;
+  --blush-light: #f7d9df;
+  --shadow: #25452e;
+
+  --radius: 1.5rem;
+  --card-pad-x: clamp(1.25rem, 7vw, 2.75rem);   /* side padding shrinks on small screens */
 }
 
-.card {
-  position: relative;          /* lets flowers be positioned inside it */
-  width: min(100% - 2rem, 28rem);
-  padding: 2rem 1.5rem 3rem;
-  border-radius: 1.25rem;
-  background: var(--sage);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
-  margin: 0 auto;
+/* 2. Base --------------------------------------------------- */
+/* Makes width include padding and borders. */
+
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-.card__prompt {
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;                 /* newer, phone-friendly screen height */
+  display: grid;
+  place-items: center;                /* centers the card on the page */
+  padding: clamp(1rem, 5vw, 2.5rem);  /* breathing room around the card */
+  background-color: #cfe3c9;          /* shows while the image loads */
+  color: var(--ink);
   font-family: Georgia, serif;
-  font-size: 1.4rem;
 }
 
-.card__decor {
+/* The background image lives on a fixed layer behind the page.*/
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: url(../assets/images/floralBackground_day.webp);
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+@media (orientation: portrait) {
+  body::before {
+    background-image: url(../assets/images/floralPhoneBackground_day.webp);
+    background-position: 10% bottom;
+  }
+}
+
+/* 3. The card ---------------------------------------------- */
+.card {
+  position: relative;                 /* lets flowers be positioned inside it */
+  width: min(100%, 28rem);
+  padding:
+    clamp(1.75rem, 7vw, 2.75rem)      /* top */
+    var(--card-pad-x)                 /* left and right */
+    clamp(3.25rem, 12vw, 4.5rem);     /* bottom, with room for flowers */
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--sage-light), var(--sage));
+  border: 1.5px solid rgb(47 93 58 / 0.15);
+  box-shadow:
+    0 1px 2px rgb(37 69 46 / 0.15),
+    0 12px 28px -8px rgb(64 111 79 / 0.45),
+    0 30px 60px -24px rgb(37 69 46 / 0.4);
+  text-align: center;
+  animation: bloom-in 1s ease-out both;
+}
+
+/* A thin dashed "stitched" line just inside the card edge */
+.card::before {
+  content: "";
   position: absolute;
+  inset: 0.6rem;
+  border: 1.5px dashed rgb(47 93 58 / 0.28);
+  border-radius: calc(var(--radius) - 0.5rem);
   pointer-events: none;
 }
 
-.card__decor--bottom-left {
-  bottom: 0;
-  left: 0.5rem;
-  width: 4rem;
+/* Keeps text and buttons above the flowers */
+.card > :not(.card__decor) {
+  position: relative;
+  z-index: 1;
 }
 
-.card__decor--top-right {
-  top: 0.5rem; 
-  right: 0.75rem; 
-  width: 3rem;
+/* 4. Text -------------------------------------------------- */
+.card__label {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: var(--blush-light);
+  color: var(--leaf);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.card__prompt {
+  margin: 0;
+  font-size: clamp(1.2rem, 5.2vw, 1.55rem);   /* scales with screen width */
+  line-height: 1.4;
+  text-wrap: balance;                          /* avoids lonely last words */
+}
+
+.card__alt {
+  margin-top: clamp(1.25rem, 5vw, 1.75rem);
+  padding-top: clamp(1rem, 4vw, 1.25rem);
+  border-top: 1.5px dashed rgb(47 93 58 / 0.3);
+}
+
+.card__alt p {
+  margin: 0;
+  font-size: clamp(0.95rem, 3.8vw, 1.05rem);
+  line-height: 1.5;
+  color: var(--leaf);
+}
+
+.card__alt .card__or {
+  margin-bottom: 0.35rem;
+  font-size: 0.78rem;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: rgb(31 59 39 / 0.7);
+}
+
+/* 5. Buttons ----------------------------------------------- */
+/* Three columns, with the primary button spanning the whole top row */
+
+.card__actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: clamp(1.5rem, 6vw, 2rem);
 }
 
 .btn {
-  background-color: var(--blush);
-  border: none;
-  border-radius: 1rem;
-  color: var(--leaf);
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;                /* comfortable to tap */
+  padding: 0.5rem 0.6rem;
+  border: 1.5px dashed var(--leaf);
+  border-radius: 999px;
+  background: var(--blush-light);
+  color: var(--ink);
   font-family: Georgia, serif;
-  font-size: 0.9rem;
-  display: in-line;
-  margin: 0.5rem 1.85rem 0 0;
-  padding: 0.2rem 1rem 0.2rem;
+  font-size: clamp(0.8rem, 3.4vw, 0.9rem);
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--blush);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px -4px rgb(37 69 46 / 0.35);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn:focus-visible {                  /* shows when using the keyboard */
+  outline: 3px solid var(--leaf);
+  outline-offset: 3px;
 }
 
 .btn--primary {
-  margin: 0.5rem 0 0.5rem;
-  background-color: var(--leaf);
-  color: var(--sage);
-  display: block;
+  grid-column: 1 / -1;                /* spans the full row */
+  justify-self: center;               /* centered on its own line */
+  width: min(100%, 16rem);
+  margin-bottom: 0.4rem;
+  padding: 0.55rem 1.5rem;
+  border: 2px dashed rgb(231 240 223 / 0.6);
+  background: var(--leaf);
+  color: var(--sage-light);
+  font-size: clamp(0.95rem, 4vw, 1.05rem);
+  box-shadow: 0 0 0 3px var(--leaf), 0 10px 18px -8px rgb(37 69 46 / 0.6);
 }
 
-.flower { width: 100%;}
+.btn--primary:hover {
+  background: var(--shadow);
+  box-shadow: 0 0 0 3px var(--shadow), 0 12px 20px -8px rgb(37 69 46 / 0.7);
+}
+
+/* On phones, the three small buttons stack into one column */
+
+@media (max-width: 34rem) {
+  .card__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    width: min(100%, 16rem);
+    justify-self: center;
+  }
+}
+
+/* 6. Decorations (your flower art) ------------------------- */
+.card__decor {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;               /* clicks pass through the art */
+}
+
+.card__decor--bottom-left  { bottom: 0;     left: 0.5rem;   width: clamp(2.75rem, 15vw, 4.5rem); }
+.card__decor--top-right    { top: 0.5rem;   right: 0.75rem; width: clamp(2.25rem, 12vw, 3.5rem); }
+.card__decor--top-left     { top: 0.5rem;   left: 0.75rem;  width: clamp(2.25rem, 12vw, 3.5rem); }
+.card__decor--bottom-right { bottom: 0;     right: 0.5rem;  width: clamp(2.75rem, 15vw, 4.5rem); }
+
+.flower {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Optional: add class="flower flower--sway" to an image to make it sway */
+.flower--sway {
+  transform-origin: bottom center;
+  animation: sway 6s ease-in-out infinite;
+}
+
+/* 7. Animations -------------------------------------------- */
+@keyframes bloom-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+
+/* Respect people who ask their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .flower--sway {
+    animation: none;
+  }
+
+  .btn {
+    transition: none;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+}
+
+/* 8. Later: a night version -------------------------------
+   When you add floralBackground_night.webp, you could use:
+
+   @media (prefers-color-scheme: dark) {
+     body::before { background-image: url(../assets/images/floralBackground_night.webp); }
+   }
+   ...and adjust the card colors above to match.
+*/
