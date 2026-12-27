@@ -6,7 +6,7 @@
 :root {
   --leaf: #2f5d3a;
   --ink: #1f3b27;          /* darkest green, used for text */
-  --sage: #e7f0df;
+  --sage: #d7e4c1;
   --sage-light: #f4f9ef;
   --blush: #e8a9b5;
   --blush-light: #f7d9df;
@@ -25,12 +25,12 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
-  min-height: 100dvh;                 /* newer, phone-friendly screen height */
+  min-height: 100vh;                  /* fallback for older browsers */
+  min-height: 100dvh;                 /* option for mobile screens, adjusts depending on the live viewport height*/
   display: grid;
   place-items: center;                /* centers the card on the page */
   padding: clamp(1rem, 5vw, 2.5rem);  /* breathing room around the card */
-  background-color: #cfe3c9;          /* shows while the image loads */
+  background-color: var(--sage-light);          /* shows while the image loads */
   color: var(--ink);
   font-family: Georgia, serif;
 }
@@ -67,7 +67,7 @@ body::before {
   background: linear-gradient(180deg, var(--sage-light), var(--sage));
   border: 1.5px solid rgb(47 93 58 / 0.15);
   box-shadow:
-    0 1px 2px rgb(37 69 46 / 0.15),
+    0 1px 10px -2px rgb(37 69 46 / 0.15),
     0 12px 28px -8px rgb(64 111 79 / 0.45),
     0 30px 60px -24px rgb(37 69 46 / 0.4);
   text-align: center;
@@ -95,7 +95,7 @@ body::before {
   display: inline-block;
   margin: 0 0 1rem;
   padding: 0.3rem 0.9rem;
-  border-radius: 999px;
+  border-radius: 25px;
   background: var(--blush-light);
   color: var(--leaf);
   font-size: 0.72rem;
@@ -108,13 +108,13 @@ body::before {
   margin: 0;
   font-size: clamp(1.2rem, 5.2vw, 1.55rem);   /* scales with screen width */
   line-height: 1.4;
-  text-wrap: balance;                          /* avoids lonely last words */
+  text-wrap: balance;                       /* avoids lonely last words */
 }
 
 .card__alt {
   margin-top: clamp(1.25rem, 5vw, 1.75rem);
   padding-top: clamp(1rem, 4vw, 1.25rem);
-  border-top: 1.5px dashed rgb(47 93 58 / 0.3);
+  border-top: 1.5px dashed rgb(47 93 58 / 0.3); 
 }
 
 .card__alt p {
@@ -150,7 +150,7 @@ body::before {
   min-height: 2.75rem;                /* comfortable to tap */
   padding: 0.5rem 0.6rem;
   border: 1.5px dashed var(--leaf);
-  border-radius: 999px;
+  border-radius: 25px;
   background: var(--blush-light);
   color: var(--ink);
   font-family: Georgia, serif;
@@ -168,13 +168,13 @@ body::before {
 }
 
 .btn:active {
-  transform: translateY(0);
+  transform: translateY(0);           /*returns to original position when clicked*/
   box-shadow: none;
 }
 
 .btn:focus-visible {                  /* shows when using the keyboard */
-  outline: 3px solid var(--leaf);
-  outline-offset: 3px;
+  outline: 2px solid var(--leaf);
+  outline-offset: 1px;
 }
 
 .btn--primary {
@@ -193,6 +193,11 @@ body::before {
 .btn--primary:hover {
   background: var(--shadow);
   box-shadow: 0 0 0 3px var(--shadow), 0 12px 20px -8px rgb(37 69 46 / 0.7);
+}
+
+.btn--primary:focus-visible {         /* shows when using the keyboard */
+  outline: 2px solid var(--blush);
+  outline-offset: 1px;
 }
 
 /* On phones, the three small buttons stack into one column */
