@@ -1,5 +1,12 @@
 /* ==========================================================
-   Mid-Bloom: seed card styles
+   Mid-Bloom: styles
+   1. Palette and sizes     7. The card
+   2. Base                  8. Text
+   3. Background            9. Buttons
+   4. Helpers              10. Decorations
+   5. Messages             11. Swipe hint
+   6. Slides and the feed  12. Animations
+                           13. Later
    ========================================================== */
 
 /* 1. Palette and sizes ------------------------------------ */
@@ -23,19 +30,20 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-snap-type: y mandatory;      /* scrolling always lands on a card */
+  -webkit-text-size-adjust: 100%;     /* stops phones resizing text in landscape */
+}
+
 body {
   margin: 0;
-  min-height: 100vh;                  /* fallback for older browsers */
-  min-height: 100dvh;                 /* option for mobile screens, adjusts depending on the live viewport height*/
-  display: grid;
-  place-items: center;                /* centers the card on the page */
-  padding: clamp(1rem, 5vw, 2.5rem);  /* breathing room around the card */
   background-color: var(--sage-light);          /* shows while the image loads */
   color: var(--ink);
   font-family: Georgia, serif;
 }
 
-/* The background image lives on a fixed layer behind the page.*/
+/* 3. Background -------------------------------------------- */
+/* The background image lives on a fixed layer behind the page. The cards slide over it. */
 
 body::before {
   content: "";
@@ -55,7 +63,54 @@ body::before {
   }
 }
 
-/* 3. The card ---------------------------------------------- */
+/* 4. Helpers ------------------------------------------------ */
+/* Hidden from the eye, still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+/* 5. Messages ---------------------------------------------- */
+/* Shown if the cards fail to load, or JavaScript is off */
+.feed-message,
+.noscript-message {
+  width: min(100% - 2rem, 28rem);
+  margin: 30vh auto 0;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--sage);
+  box-shadow: 0 12px 28px -8px rgb(64 111 79 / 0.45);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* 6. Slides and the feed ----------------------------------- */
+/* .feed itself needs no styling. Each slide is one full screen. */
+.slide {
+  min-height: 100vh;                  /* fallback for older browsers */
+  min-height: 100dvh;                 /* option for mobile screens, adjusts depending on the live viewport height */
+  display: grid;
+  place-items: center;                /* centers the card on the screen */
+  padding: clamp(1rem, 5vw, 2.5rem);  /* breathing room around the card */
+  scroll-snap-align: start;           /* the top of each slide is a stopping point */
+  scroll-snap-stop: always;           /* a fast swipe can't skip a card */
+}
+
+/* On short screens (phones on their side), snapping is gentler */
+@media (max-height: 36rem) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+}
+
+/* 7. The card ---------------------------------------------- */
 .card {
   position: relative;                 /* lets flowers be positioned inside it */
   width: min(100%, 28rem);
@@ -71,7 +126,17 @@ body::before {
     0 12px 28px -8px rgb(64 111 79 / 0.45),
     0 30px 60px -24px rgb(37 69 46 / 0.4);
   text-align: center;
-  animation: bloom-in 1s ease-out both;
+  animation: bloom-in 1s ease-out;    /* the card blooms in when the page loads */
+
+  /* Cards that aren't centered are dimmed and slightly smaller */
+  opacity: 0.55;
+  transform: scale(0.95);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.slide.is-active .card {              /* added by app.js to the centered slide */
+  opacity: 1;
+  transform: none;
 }
 
 /* A thin dashed "stitched" line just inside the card edge */
@@ -90,7 +155,7 @@ body::before {
   z-index: 1;
 }
 
-/* 4. Text -------------------------------------------------- */
+/* 8. Text -------------------------------------------------- */
 .card__label {
   display: inline-block;
   margin: 0 0 1rem;
@@ -108,13 +173,13 @@ body::before {
   margin: 0;
   font-size: clamp(1.2rem, 5.2vw, 1.55rem);   /* scales with screen width */
   line-height: 1.4;
-  text-wrap: balance;                       /* avoids lonely last words */
+  text-wrap: balance;                         /* avoids lonely last words */
 }
 
 .card__alt {
   margin-top: clamp(1.25rem, 5vw, 1.75rem);
   padding-top: clamp(1rem, 4vw, 1.25rem);
-  border-top: 1.5px dashed rgb(47 93 58 / 0.3); 
+  border-top: 1.5px dashed rgb(47 93 58 / 0.3);
 }
 
 .card__alt p {
@@ -132,7 +197,7 @@ body::before {
   color: rgb(31 59 39 / 0.7);
 }
 
-/* 5. Buttons ----------------------------------------------- */
+/* 9. Buttons ----------------------------------------------- */
 /* Three columns, with the primary button spanning the whole top row */
 
 .card__actions {
@@ -158,6 +223,8 @@ body::before {
   line-height: 1.2;
   text-align: center;
   cursor: pointer;
+  touch-action: manipulation;         /* no double-tap zoom delay on phones */
+  -webkit-tap-highlight-color: transparent;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
@@ -168,7 +235,7 @@ body::before {
 }
 
 .btn:active {
-  transform: translateY(0);           /*returns to original position when clicked*/
+  transform: translateY(0);           /* returns to original position when clicked */
   box-shadow: none;
 }
 
@@ -213,7 +280,7 @@ body::before {
   }
 }
 
-/* 6. Decorations (your flower art) ------------------------- */
+/* 10. Decorations (your flower art) ------------------------ */
 .card__decor {
   position: absolute;
   z-index: 0;
@@ -237,7 +304,30 @@ body::before {
   animation: sway 6s ease-in-out infinite;
 }
 
-/* 7. Animations -------------------------------------------- */
+/* 11. Swipe hint ------------------------------------------- */
+.swipe-hint {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 10;
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  transform: translateX(-50%);
+  border-radius: 25px;
+  background: rgb(255 255 255 / 0.85);
+  color: var(--leaf);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  animation: nudge 2s ease-in-out infinite;
+  transition: opacity 0.4s ease;
+}
+
+.swipe-hint.is-hidden {               /* added by app.js after the first scroll */
+  opacity: 0;
+}
+
+/* 12. Animations ------------------------------------------- */
 @keyframes bloom-in {
   from { opacity: 0; transform: translateY(12px) scale(0.98); }
   to   { opacity: 1; transform: none; }
@@ -248,11 +338,22 @@ body::before {
   50%      { transform: rotate(3deg); }
 }
 
+@keyframes nudge {
+  0%, 100% { transform: translate(-50%, 0); }
+  50%      { transform: translate(-50%, -6px); }
+}
+
 /* Respect people who ask their device for less motion */
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .flower--sway {
+  .flower--sway,
+  .swipe-hint {
     animation: none;
+  }
+
+  .card {
+    transform: none;
+    transition: none;
   }
 
   .btn {
@@ -264,7 +365,7 @@ body::before {
   }
 }
 
-/* 8. Later: a night version -------------------------------
+/* 13. Later: a night version -------------------------------
    When you add floralBackground_night.webp, you could use:
 
    @media (prefers-color-scheme: dark) {

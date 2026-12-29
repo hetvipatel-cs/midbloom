@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "type": "seed",
+    "prompt": "You have been feeling down recently, but today a little girl smiled and told you you were beautiful. Write about your inner monologue.",
+    "orTry": "What if that compliment never came? Write about being a young man or woman who has forgotten what it means to be happy.",
+    "tags": ["mentality", "character", "first-person"]
+  },
+  {
+    "id": 2,
+    "type": "seed",
+    "prompt": "Describe a town where storm sirens are blaring, but the skies are peaceful...",
+    "orTry": "Describe the aftermath of a typhoon that leaves a town in a pile of rubble and eerie silence.",
+    "tags": ["suspense", "description", "nature"]
+  },
+  {
+    "id": 3,
+    "type": "seed",
+    "prompt": "Its time for a much needed vacation. Write about a character who is taking their first break in decades.",
+    "orTry": "Write about a character who takes regular vacations, but this time they won't get to go.",
+    "tags": ["mentality", "character", "first-person"]
+  },
+  {
+    "id": 4,
+    "type": "seed",
+    "prompt": "A letter arrives with no name, no return address, and no postmark. Write the first paragraph the reader sees after opening it.",
+    "orTry": "Write about an object someone keeps forgetting to throw away.",
+    "tags": ["mystery", "unknown"]
+  },
+  {
+    "id": 5,
+    "type": "seed",
+    "prompt": "Using the third person perspective, narrate a sit-com in which the main character is painfully gullible.",
+    "orTry": "Take on the role of an unreliable narrator. Write about a news story whose facts are constantly changing.",
+    "tags": ["comedy", "situation", "third-person"]
+  },
+  {
+    "id": 6,
+    "type": "seed",
+    "prompt": "A character has just stepped into a wonderland-ish world, you are their guide. Describe their initial reactions as they take in the surreal landscape.",
+    "orTry": "You are the only person in your friend group who knows how to solve escape rooms. Write about one of your friends who is struggling to solve a room puzzle.",
+    "tags": ["confusion", "situation", "second-person","character"]
+  },
+  {
+    "id": 7,
+    "type": "seed",
+    "prompt": "Imagine a breathtaking view from the peak of a mountain. Describe the scene in detail, including the sights, sounds, smells, and emotions.",
+    "orTry": "A volcanic eruption is a devastating event, but it can also be a source of awe and wonder. Describe your experience of witnessing a volcanic eruption from a safe distance.",
+    "tags": ["wonder","first-person", "nature"]
+  },
+  {
+    "id": 8,
+    "type": "seed",
+    "prompt": "Public speaking is a common fear. Write about a character who is preparing to give a speech about the future of the world, but is struggling with getting the words just right.",
+    "orTry": "Exposure therapy is one way to overcome a fear. Write about a character who is sitting in their room with the lights off, trying to overcome their fear of the dark.",
+    "tags": ["fear", "character", "mentality"]
+  }
+]
